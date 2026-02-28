@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Calculadora Novo Ser Solidário (3× R$ 69) + ENEM</title>
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --panel:#ffffff;
+      --panel2:#f1f5f9;
+      --stroke:rgba(0,0,0,.08);
+      --text:#000000;
+      --muted:#4b5563;
+      --brand:#f2c200;
+      --brand2:#ffd84d;
+      --danger:#dc2626;
+      --shadow: 0 4px 20px rgba(0,0,0,.05);
+      --radius:10px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(900px 500px at 18% 10%, rgba(242,194,0,.04), transparent 60%),
+        radial-gradient(800px 450px at 85% 10%, rgba(255,216,77,.02), transparent 55%),
+        radial-gradient(900px 600px at 55% 100%, rgba(242,194,0,.02), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrap{
+      max-width:1150px;
+      margin:20px auto;
+      padding:0 16px 15px;
+      flex: 1;
+    }
+    
+    .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+
+    .title{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:46px;height:46px;border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 6px 16px rgba(0,0,0,.08);
+      display:grid;place-items:center;
+      font-weight:900;color:#000;letter-spacing:.6px;
+      user-select:none;
+      border:1px solid rgba(0,0,0,.05);
+    }
+    h1{margin:0;font-size:20px;letter-spacing:.2px;color:var(--text);font-weight:700;}
+    .subtitle{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.4;}
+
+    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .chip{
+      padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(242,194,0,.25);
+      background: rgba(242,194,0,.08);
+      color: #000;
+      font-size:12px;
+      display:inline-flex;gap:8px;align-items:center;
+      font-weight:500;
+    }
+
+    .card{
+      border-radius: var(--radius);
+      border:1px solid var(--stroke);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:16px;
+      padding:20px;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+
+    .box{
+      border-radius: var(--radius);
+      border: 1px solid var(--stroke);
+      background: var(--panel2);
+      padding: 20px;
+    }
+
+    .box h2{
+      margin:0 0 18px;
+      font-size:16px;
+      letter-spacing:.2px;
+      color: #000;
+      display:flex;align-items:center;gap:10px;
+      font-weight:600;
+    }
+
+    .icon{
+      width:22px;height:22px;display:inline-grid;place-items:center;
+      border-radius:8px;
+      background: rgba(242,194,0,.2);
+      border:1px solid rgba(242,194,0,.35);
+      font-size:12px;
+      color:#000;
+    }
+
+    .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width: 560px){ .form{grid-template-columns:1fr} }
+
+    label{display:block;font-size:13px;color:#000;margin-bottom:8px;font-weight:600;}
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #000;
+      font-size: 14px;
+      pointer-events: none;
+      z-index: 2;
+      font-weight:500;
+    }
+
+    .input-group input.with-prefix {
+      padding-left: 40px;
+    }
+
+    input{
+      width:100%;
+      padding:12px 14px;
+      border-radius: 8px;
+      border:1px solid rgba(0,0,0,.15);
+      background: rgba(255,255,255,.95);
+      color: #000;
+      outline:none;
+      font-size:15px;
+      transition: .15s ease;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+      font-weight:500;
+    }
+    
+    input.money {
+      font-weight: 600;
+    }
+    
+    input:focus{
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(242,194,0,.25);
+      background: white;
+    }
+
+    .hint{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+      font-style: italic;
+    }
+
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+    .pill{
+      padding:10px 14px;border-radius:999px;
+      border:1px solid rgba(0,0,0,.1);
+      background: rgba(255,255,255,.9);
+      font-size:13px;color:#000;
+      display:flex;gap:8px;align-items:center;
+      font-weight:500;
+    }
+    .pill b{color:#000;font-weight:700;}
+
+    .btn{
+      cursor:pointer;border:0;border-radius:8px;
+      padding:12px 18px;font-weight:600;font-size:14px;letter-spacing:.2px;
+      color:#000;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,.15);
+    }
+    .btn:active{transform: translateY(0)}
+
+    .btn2{
+      cursor:pointer;border-radius:8px;padding:12px 18px;
+      font-weight:600;font-size:14px;
+      background: rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.15);
+      color: #000;
+      transition:.12s ease;
+    }
+    .btn2:hover{background: rgba(255,255,255,1);}
+
+    .kpis{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;margin-top:18px;
+    }
+    @media (max-width:560px){ .kpis{grid-template-columns:1fr} }
+
+    .kpi{
+      border:1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.95);
+      border-radius: 10px;
+      padding:16px;
+    }
+    .kpi .t{font-size:13px;color:#000;display:flex;align-items:center;gap:8px;font-weight:600;}
+    .kpi .v{margin-top:10px;font-size:22px;font-weight:700;letter-spacing:.2px;color:#000;}
+    .kpi .s{margin-top:6px;font-size:12px;color:var(--muted);font-weight:500;}
+
+    .tablewrap{
+      margin-top:18px;border-radius:10px;overflow:hidden;
+      border:1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.95);
+    }
+    table{width:100%;border-collapse:collapse}
+    th,td{
+      padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.08);
+      font-size:14px;text-align:right;color:#000;
+      font-weight:500;
+    }
+    th{
+      font-size:13px;color:#000;
+      background: rgba(0,0,0,.03);
+      font-weight:700;letter-spacing:.2px;
+    }
+    td:first-child, th:first-child{text-align:left}
+    tr:last-child td{border-bottom:0}
+    tfoot td{background: rgba(0,0,0,.03);font-weight:700}
+
+    .note{
+      margin-top:12px;padding:12px 14px;border-radius:10px;
+      border:1px solid rgba(242,194,0,.4);
+      background: rgba(242,194,0,.15);
+      color: #000;
+      font-size:13px;
+      display:none;
+      font-weight:500;
+    }
+    .footer{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.4;}
+    .mono{font-variant-numeric: tabular-nums;}
+    
+    .example-text {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    
+    .enem-indicator {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(242,194,0,.2);
+      color: #000;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    
+    .page-footer {
+      text-align: center;
+      padding: 14px 0;
+      margin-top: 10px;
+      border-top: 1px solid rgba(0,0,0,.1);
+      color: #000;
+      font-size: 14px;
+      background: var(--panel);
+      font-weight:500;
+    }
+    
+    .page-footer a {
+      color: var(--brand);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      font-weight:600;
+    }
+    
+    .page-footer a:hover {
+      color: var(--brand2);
+      text-decoration: underline;
+    }
+    
+    .dev-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    
+    .institution {
+      font-size: 13px;
+      color: #000;
+      font-weight:500;
+    }
+    
+    @media (max-width: 768px) {
+      .wrap { margin: 16px auto; padding: 0 12px 10px; }
+      .grid { padding: 16px; gap: 12px; }
+      .box { padding: 16px; }
+      h1 { font-size: 18px; }
+      .subtitle { font-size: 13px; }
+    }
+    
+    .enem-table {
+      margin-top: 8px;
+      padding: 12px;
+      background: rgba(255,255,255,.9);
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    
+    .enem-table b, .enem-table i, .enem-table li {
+      color: #000;
+      font-weight:500;
+    }
+    .enem-table b { font-weight:600; }
+    
+    .highlight, .text-bold { font-weight: 700; color: #000; }
+
+    /* indicação sutil dos 3 primeiros meses */
+    .fixo-69 {
+      background: rgba(242,194,0,.1);
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title">
+        <div class="logo">SS+ENEM</div>
+        <div>
+          <h1>Calculadora Novo Ser Solidário + ENEM</h1>
+          <!-- subtítulo ajustado conforme a imagem -->
+          <div class="subtitle">1º, 2º e 3º mês: R$ 69,00 fixo — desconto do curso aplicado</div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="chip">🟡 3 meses a R$ 69</div>
+        <div class="chip">📊 Diluição pós‑trimestre</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <!-- Entradas (apenas 4 campos) -->
+        <section class="box">
+          <h2><span class="icon">⚙️</span> Configurações</h2>
+
+          <div class="form">
+            <div>
+              <label>Mensalidade integral (R$)</label>
+              <div class="input-group">
+                <span>R$</span>
+                <input id="mensalidade" type="text" value="850,00" class="with-prefix money">
+              </div>
+              <span class="example-text">Exemplo: 850,00</span>
+            </div>
+
+            <div>
+              <label>Duração do curso (meses)</label>
+              <input id="duracao" type="number" min="4" step="1" value="48">
+              <div class="hint">Mínimo 4 meses (3 fixos + diluição)</div>
+            </div>
+
+            <div>
+              <label>Desconto da campanha (%)</label>
+              <input id="descCamp" type="number" min="0" max="100" step="0.01" value="60">
+              <div class="hint">Ex.: 60</div>
+            </div>
+
+            <div>
+              <label>Nota do ENEM (opcional)</label>
+              <input id="enem" type="number" min="0" max="1000" step="0.01" placeholder="Ex.: 650.5">
+              <div class="hint">Preencha para usar desconto do ENEM. <span id="enemDesc">Desconto: 0%</span></div>
+            </div>
+          </div>
+
+          <!-- informação fixa dos 3 meses -->
+          <div style="margin: 18px 0 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div class="pill">Meses restantes para diluição: <b id="restantes">45</b></div>
+            <div class="pill" style="background: rgba(242,194,0,.2);">💰 3 primeiros meses: R$ 69,00 cada</div>
+          </div>
+
+          <div class="row">
+            <button class="btn" onclick="calcular()">Calcular</button>
+            <button class="btn2" onclick="limpar()">Limpar</button>
+          </div>
+
+          <div class="note" id="alerta"></div>
+
+          <div class="footer">
+            <div class="enem-table">
+              <b>Tabela de desconto do ENEM:</b>
+              <ul>
+                <li>250,00 a 650,99 → 60%</li>
+                <li>651,00 a 899,99 → 70%</li>
+                <li>Mais de 900,00 → 100%</li>
+              </ul>
+              <i>O desconto do ENEM substitui o da campanha se for maior. O valor cheio já considera o desconto escolhido.</i>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="box">
+          <h2><span class="icon">📌</span> Resultados Detalhados</h2>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="t">💰 Saldo gerado nos 3 meses</div>
+              <div class="v mono" id="saldo">—</div>
+              <div class="s">(mensal c/ desconto − R$ 69) × 3</div>
+            </div>
+
+            <div class="kpi">
+              <div class="t">🧾 Parcela mensal da diluição</div>
+              <div class="v mono" id="parcela">—</div>
+              <div class="s">Distribuída nos meses restantes.</div>
+            </div>
+
+            <div class="kpi">
+              <div class="t">📅 Mensalidade após o 3º mês</div>
+              <div class="v mono" id="mensalFinal">—</div>
+              <div class="s"><span id="tipoDesconto">Campanha</span> + diluição.</div>
+            </div>
+
+            <div class="kpi">
+              <div class="t">📊 Total do primeiro semestre</div>
+              <div class="v mono" id="totalSem">—</div>
+              <div class="s">Soma dos 6 primeiros meses.</div>
+            </div>
+          </div>
+
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Valor cobrado</th>
+                  <th>Tipo</th>
+                </tr>
+              </thead>
+              <tbody id="tabela">
+                <tr>
+                  <td colspan="3" style="text-align:left;color:var(--muted);">
+                    Clique em <b class="text-bold">Calcular</b> para gerar o 1º semestre.
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Total 1º semestre</td>
+                  <td class="mono" id="rodapeTotal">—</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="footer">
+            <b class="text-bold">Dica:</b> Os três primeiros meses são sempre R$ 69,00. O saldo é calculado com o melhor desconto (campanha ou ENEM).
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  
+  <footer class="page-footer">
+    <div class="dev-info">
+      <span>Desenvolvimento: Prof. Antonio Carlos</span>
+    </div>
+    <div class="institution">
+      UNINASSAU Garanhuns
+    </div>
+  </footer>
+
+<script>
+  function moedaBR(v){
+    return (isFinite(v) ? v : 0).toLocaleString('pt-BR', {
+      style:'currency',
+      currency:'BRL',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function parseMoneyBR(str){
+    if (!str) return 0;
+    let clean = str.toString()
+      .replace('R$', '')
+      .replace(/\s/g, '')
+      .replace(/\./g, '')
+      .replace(',', '.')
+      .trim();
+    return parseFloat(clean) || 0;
+  }
+
+  function formatMoneyInput(input){
+    let value = input.value;
+    let numbers = value.replace(/[^\d,]/g, '');
+    if (numbers.length === 0) {
+      input.value = '';
+      return 0;
+    }
+    let parts = numbers.split(',');
+    let integerPart = parts[0].replace(/\D/g, '');
+    let decimalPart = parts[1] ? parts[1].replace(/\D/g, '').substring(0, 2) : '';
+    if (integerPart.length > 3) {
+      integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+    let formattedValue = integerPart;
+    if (decimalPart.length > 0) {
+      formattedValue += ',' + decimalPart;
+    } else if (value.includes(',')) {
+      formattedValue += ',';
+    }
+    input.value = formattedValue;
+    return parseMoneyBR(formattedValue);
+  }
+
+  function calcularDescontoENEM(nota) {
+    if (nota >= 900) return 1.00;
+    if (nota >= 651) return 0.70;
+    if (nota >= 250) return 0.60;
+    return 0;
+  }
+
+  // Constantes do novo modelo
+  const MESES_FIXOS = 3;
+  const VALOR_FIXO = 69;
+
+  document.addEventListener('DOMContentLoaded', function(){
+    let mensalidadeInput = document.getElementById('mensalidade');
+    mensalidadeInput.addEventListener('input', function(){ formatMoneyInput(this); });
+    mensalidadeInput.addEventListener('blur', function(){
+      formatMoneyInput(this);
+      if (this.value.trim() === '') this.value = '850,00';
+    });
+
+    // Atualiza meses restantes quando a duração mudar
+    document.getElementById('duracao').addEventListener('input', function(){
+      let dur = +this.value || 0;
+      let rest = dur - MESES_FIXOS;
+      document.getElementById('restantes').textContent = (rest > 0) ? rest : '—';
+    });
+
+    // Inicializa restantes
+    let durIni = +document.getElementById('duracao').value || 48;
+    document.getElementById('restantes').textContent = durIni - MESES_FIXOS;
+  });
+
+  function calcular(){
+    const mensal = parseMoneyBR(document.getElementById('mensalidade').value);
+    const dur = +document.getElementById('duracao').value || 0;
+    const camp = (+document.getElementById('descCamp').value || 0) / 100;
+    const enemNota = +document.getElementById('enem').value || 0;
+
+    const alerta = document.getElementById('alerta');
+    alerta.style.display = 'none';
+    alerta.textContent = '';
+
+    const descontoENEM = calcularDescontoENEM(enemNota);
+    document.getElementById('enemDesc').textContent = `Desconto: ${(descontoENEM*100).toFixed(0)}%`;
+
+    const descontoEfetivo = Math.max(camp, descontoENEM);
+    const usandoENEM = descontoENEM > camp;
+
+    document.getElementById('tipoDesconto').textContent = usandoENEM ? 'ENEM' : 'Campanha';
+    if (usandoENEM) {
+      document.getElementById('tipoDesconto').innerHTML = 'ENEM <span class="enem-indicator">' + (descontoENEM*100) + '%</span>';
+    } else {
+      document.getElementById('tipoDesconto').innerHTML = 'Campanha';
+    }
+
+    // Validações
+    if (dur < 4){
+      alerta.style.display = 'block';
+      alerta.textContent = 'A duração do curso precisa ser no mínimo 4 meses (3 fixos + diluição).';
+      return;
+    }
+
+    const restantesMeses = dur - MESES_FIXOS;
+    document.getElementById('restantes').textContent = restantesMeses;
+
+    // Saldo gerado nos 3 meses fixos: (mensal com desconto - 69) * 3
+    const saldo = (mensal * (1 - descontoEfetivo) - VALOR_FIXO) * MESES_FIXOS;
+    const parcela = saldo / restantesMeses;
+    const mensalFinal = mensal * (1 - descontoEfetivo) + parcela;
+
+    document.getElementById('saldo').textContent = moedaBR(saldo);
+    document.getElementById('parcela').textContent = moedaBR(parcela);
+    document.getElementById('mensalFinal').textContent = moedaBR(mensalFinal);
+
+    // Tabela dos primeiros 6 meses (ou até a duração)
+    const tabela = document.getElementById('tabela');
+    tabela.innerHTML = '';
+    let totalSem = 0;
+    const mesesSem = Math.min(6, dur);
+
+    for(let i = 1; i <= mesesSem; i++){
+      let valor, tipo;
+      if (i <= MESES_FIXOS) {
+        valor = VALOR_FIXO;
+        tipo = 'Fixo R$ 69';
+      } else {
+        valor = mensalFinal;
+        tipo = usandoENEM ? 'ENEM + diluição' : 'Campanha + diluição';
+      }
+      totalSem += valor;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>Mês ${i}</td>
+        <td class="mono">${moedaBR(valor)}</td>
+        <td>${tipo}</td>
+      `;
+      tabela.appendChild(tr);
+    }
+
+    document.getElementById('totalSem').textContent = moedaBR(totalSem);
+    document.getElementById('rodapeTotal').textContent = moedaBR(totalSem);
+
+    if (saldo < 0){
+      alerta.style.display = 'block';
+      alerta.textContent = 'Atenção: saldo negativo. Verifique se a mensalidade com desconto é menor que R$ 69,00.';
+    }
+  }
+
+  function limpar(){
+    document.getElementById('tabela').innerHTML = `
+      <tr>
+        <td colspan="3" style="text-align:left;color:var(--muted);">
+          Clique em <b class="text-bold">Calcular</b> para gerar o 1º semestre.
+        </td>
+      </tr>`;
+    ['saldo','parcela','mensalFinal','totalSem','rodapeTotal'].forEach(id=>{
+      document.getElementById(id).textContent = '—';
+    });
+    document.getElementById('tipoDesconto').textContent = 'Campanha';
+    document.getElementById('enemDesc').textContent = 'Desconto: 0%';
+    document.getElementById('enem').value = '';
+    document.getElementById('alerta').style.display = 'none';
+    
+    // Resetar valores padrão
+    document.getElementById('mensalidade').value = '850,00';
+    document.getElementById('duracao').value = 48;
+    document.getElementById('descCamp').value = 60;
+    document.getElementById('restantes').textContent = 48 - 3; // 45
+  }
+</script>
+</body>
+</html>
